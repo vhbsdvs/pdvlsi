@@ -1,0 +1,19 @@
+stage,view_or_tool,metric,value,unit_or_notes
+synthesis,Cadence Genus 21.1,leaf_std_cells,330,45nm CMOS smartheart
+synthesis,Cadence Genus 21.1,synthesized_nets,368,module view
+synthesis,Cadence Genus 21.1,terminals,40,I/O ports
+floorplan_routing,Cadence Innovus 21.15,core_density,58.111,%
+floorplan_routing,Cadence Innovus 21.15,routed_nets,386,12.2% selected for SI
+floorplan_routing,Cadence Innovus 21.15,routing_overflow_h,0.00,%
+floorplan_routing,Cadence Innovus 21.15,routing_overflow_v,0.00,%
+floorplan_routing,Cadence Innovus 21.15,design_boundary,(0.0000 0.0000) (172.0000 20.7100),DBU=2000
+setup_sta,func_slow_max (timeDesign #3),wns_all,4.748,ns (267 paths; 0 violating)
+setup_sta,func_slow_max (timeDesign #3),wns_reg2reg,6.399,ns (167 paths; 0 violating)
+setup_sta,func_slow_max (timeDesign #3),wns_default,4.748,ns (140 paths; 0 violating)
+setup_sta,func_slow_max (timeDesign #3),tns_all,0.000,ns
+hold_sta,func_fast_min (timeDesign #2),wns_all,0.040,ns (242 paths; 0 violating)
+hold_sta,func_fast_min (timeDesign #2),wns_reg2reg,0.040,ns (167 paths; 0 violating)
+hold_sta,func_fast_min (timeDesign #2),wns_default,0.450,ns (115 paths; 0 violating)
+hold_sta,func_fast_min (timeDesign #2),tns_all,0.000,ns
+connectivity,VERIFY_CONNECTIVITY,violations,0,0 warnings (CPU 0:00:00.0)
+drc_initial_audit,Verify DRC,metal1_short_flags,451,219 sub-area 1 + 232 sub-area 2; resolved for closure
