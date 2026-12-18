@@ -1,0 +1,21 @@
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Operating system & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cadence / EDA temporary & log files
+*.log
+*.logv
+*.cmd
+*.cmd*
+*.rpt.old
+*.enc.dat/
+innovus.log*
+genus.log*
+*.swp
+*~

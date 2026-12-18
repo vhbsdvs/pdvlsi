@@ -1,0 +1,74 @@
+# Smart Heart Rate Monitoring Processor project information
+project:
+  title: "Smart Heart Rate Monitoring Processor: RTL-to-GDS Design with Signal Variability Analysis"
+  authors:
+    - "Likhith N Gowda (1RV22EC084)"
+  department: "Department of Electronics and Communication Engineering"
+  institution: "R. V. College of Engineering, Bengaluru, India"
+  mentor: "Dr. K B Ramesh"
+  course: "EC373TA - Physical VLSI Design"
+  repository: "https://github.com/vhbsdvs/pdvlsi"
+  description: "Power-aware 45nm CMOS ASIC heart rate processor pairing a 3-state Power FSM, division-free fixed-point DSP pipeline, and balanced H-tree clock network from Verilog RTL to GDSII."
+  rtl_language: "Verilog HDL"
+  technology_node: "45nm CMOS Standard Cell Library"
+  eda_toolchain:
+    synthesis: "Cadence Genus 21.1"
+    implementation_signoff: "Cadence Innovus 21.15"
+  top_module: "smartheart"
+  clocking:
+    divider_ratio: "16,000:1 (clk_samp)"
+    sampling_clock: "samp_clk (Fs = 1,000 Hz)"
+    cts_topology: "Balanced H-Tree"
+  power_fsm:
+    PWR_OFF: "2'b00"
+    PWR_IDLE: "2'b01"
+    PWR_PROC: "2'b10"
+  input_fifo:
+    module: "ip_fifo"
+    configuration: "16-bit x 4 synchronous FIFO"
+  dsp_parameters:
+    dc_blocker: "1st-order IIR, signed 32-bit accumulator"
+    ALPHA_Q1_15: 32700
+    lpf_taps: 16
+    lpf_shift: "4-bit arithmetic right shift (>> 4)"
+    min_level: 500
+    BLANKING_PERIOD: 200
+    bpm_equation: "(60 * Fs) / rr_interval"
+  io_pins:
+    - "adc_data"
+    - "adc_valid"
+    - "BPM out"
+    - "peak_irq"
+  physical_metrics:
+    design_boundary: "(0.0000, 0.0000) (172.0000, 20.7100)"
+    database_units: 2000
+    leaf_std_cells: 330
+    terminals: 40
+    synthesized_nets: 368
+    routed_nets: 386
+    core_utilization: "58.111%"
+    routing_overflow: "0.00% H and 0.00% V"
+  timing_signoff:
+    setup_view: "func_slow_max"
+    setup_wns_ns: "+4.748"
+    setup_tns_ns: "0.000"
+    setup_paths: 267
+    hold_view: "func_fast_min"
+    hold_wns_ns: "+0.040"
+    hold_tns_ns: "0.000"
+    hold_paths: 242
+  physical_verification:
+    verify_connectivity: "0 Violations, 0 Warnings"
+    drc_lvs_signoff: "Metal1 constraints resolved; full DRC/LVS & GDSII closure"
+  source_files:
+    - src/power_fsm.py
+    - src/dsp_pipeline.py
+    - src/signoff_audit.py
+    - benchmarks/generate_benchmarks.py
+    - tests/test_dsp_pipeline.py
+    - tests/test_signoff_metrics.py
+    - run_all.py
+  benchmarks:
+    ecg_72bpm_noisy_twave: {fs_hz: 1000, duration_s: 6.0, expected_bpm: 72}
+    ecg_60bpm_heavy_drift: {fs_hz: 1000, duration_s: 6.0, expected_bpm: 60}
+yaml_version: 1
